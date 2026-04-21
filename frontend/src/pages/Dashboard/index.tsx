@@ -28,18 +28,23 @@ const Dashboard: React.FC = () => {
 
   const option = {
     grid: { top: 30, left: 40, right: 20, bottom: 30 },
-    tooltip: { trigger: 'axis' },
-    legend: { data: ['审讯场次', '高风险提示'], textStyle: { color: '#475569' }, top: 0 },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#0f1f3d',
+      borderColor: '#1e3a5f',
+      textStyle: { color: '#e6edf7' },
+    },
+    legend: { data: ['审讯场次', '高风险提示'], textStyle: { color: '#9db0ce' }, top: 0 },
     xAxis: {
       type: 'category',
       data: trend.map((t: any) => t.date),
-      axisLine: { lineStyle: { color: '#cbd5e1' } },
-      axisLabel: { color: '#6b7280' },
+      axisLine: { lineStyle: { color: '#1e3a5f' } },
+      axisLabel: { color: '#9db0ce' },
     },
     yAxis: {
       type: 'value',
-      splitLine: { lineStyle: { color: '#eceff5' } },
-      axisLabel: { color: '#6b7280' },
+      splitLine: { lineStyle: { color: '#16294a' } },
+      axisLabel: { color: '#9db0ce' },
     },
     series: [
       {
@@ -47,16 +52,18 @@ const Dashboard: React.FC = () => {
         type: 'line',
         smooth: true,
         data: trend.map((t: any) => t.sessions),
-        itemStyle: { color: '#2563eb' },
-        areaStyle: { color: 'rgba(37,99,235,0.12)' },
+        itemStyle: { color: '#60a5fa' },
+        lineStyle: { width: 2, shadowColor: 'rgba(59,130,246,0.4)', shadowBlur: 8 },
+        areaStyle: { color: 'rgba(59,130,246,0.2)' },
       },
       {
         name: '高风险提示',
         type: 'line',
         smooth: true,
         data: trend.map((t: any) => t.alerts),
-        itemStyle: { color: '#ef4444' },
-        areaStyle: { color: 'rgba(239,68,68,0.12)' },
+        itemStyle: { color: '#f87171' },
+        lineStyle: { width: 2, shadowColor: 'rgba(248,113,113,0.4)', shadowBlur: 8 },
+        areaStyle: { color: 'rgba(248,113,113,0.18)' },
       },
     ],
   };

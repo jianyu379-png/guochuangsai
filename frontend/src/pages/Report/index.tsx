@@ -23,18 +23,23 @@ const Report: React.FC = () => {
 
   const emotionOption = {
     grid: { top: 30, left: 40, right: 20, bottom: 40 },
-    tooltip: { trigger: 'axis' },
-    legend: { data: ['情绪值', '压力值'], textStyle: { color: '#475569' }, top: 0 },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#0f1f3d',
+      borderColor: '#1e3a5f',
+      textStyle: { color: '#e6edf7' },
+    },
+    legend: { data: ['情绪值', '压力值'], textStyle: { color: '#9db0ce' }, top: 0 },
     xAxis: {
       type: 'category',
       data: report.emotion_curve.map((_: any, i: number) => `#${i + 1}`),
-      axisLabel: { color: '#6b7280' },
-      axisLine: { lineStyle: { color: '#cbd5e1' } },
+      axisLabel: { color: '#9db0ce' },
+      axisLine: { lineStyle: { color: '#1e3a5f' } },
     },
     yAxis: {
       type: 'value',
-      splitLine: { lineStyle: { color: '#eceff5' } },
-      axisLabel: { color: '#6b7280' },
+      splitLine: { lineStyle: { color: '#16294a' } },
+      axisLabel: { color: '#9db0ce' },
     },
     series: [
       {
@@ -42,16 +47,18 @@ const Report: React.FC = () => {
         type: 'line',
         smooth: true,
         data: report.emotion_curve.map((s: any) => s.emotion),
-        itemStyle: { color: '#2563eb' },
-        areaStyle: { color: 'rgba(37,99,235,0.12)' },
+        itemStyle: { color: '#22d3ee' },
+        lineStyle: { width: 2, shadowColor: 'rgba(34,211,238,0.4)', shadowBlur: 8 },
+        areaStyle: { color: 'rgba(34,211,238,0.18)' },
       },
       {
         name: '压力值',
         type: 'line',
         smooth: true,
         data: report.emotion_curve.map((s: any) => s.stress),
-        itemStyle: { color: '#f59e0b' },
-        areaStyle: { color: 'rgba(245,158,11,0.12)' },
+        itemStyle: { color: '#fbbf24' },
+        lineStyle: { width: 2, shadowColor: 'rgba(251,191,36,0.4)', shadowBlur: 8 },
+        areaStyle: { color: 'rgba(251,191,36,0.14)' },
       },
     ],
   };
@@ -82,7 +89,7 @@ const Report: React.FC = () => {
       <div className="panel" style={{ marginBottom: 16 }}>
         <div className="panel-title">
           <span><span className="bar" />案件基本信息</span>
-          <span style={{ color: '#6b7280', fontSize: 12 }}>生成时间：{report.generated_at}</span>
+          <span style={{ color: '#9db0ce', fontSize: 12 }}>生成时间：{report.generated_at}</span>
         </div>
         <Descriptions column={3} bordered size="small">
           <Descriptions.Item label="案件编号">{report.case.id}</Descriptions.Item>
@@ -181,12 +188,12 @@ const Report: React.FC = () => {
           <span><span className="bar" />AI 总结建议</span>
           <Tag color="blue">仅供办案人员参考</Tag>
         </div>
-        <div style={{ color: '#1f2937', lineHeight: 1.8, fontSize: 14 }}>
+        <div style={{ color: '#e6edf7', lineHeight: 1.8, fontSize: 14 }}>
           {report.ai_summary}
         </div>
         {report.suggestions?.length > 0 && (
           <div style={{ marginTop: 12 }}>
-            <div style={{ color: '#6b7280', fontSize: 13, marginBottom: 8 }}>本场审讯已产生的 AI 辅助建议：</div>
+            <div style={{ color: '#9db0ce', fontSize: 13, marginBottom: 8 }}>本场审讯已产生的 AI 辅助建议：</div>
             {report.suggestions.map((s: any) => (
               <div key={s.id} className={`suggestion-card level-${s.level}`}>
                 <div className="sc-content">建议内容：{s.content}</div>

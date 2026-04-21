@@ -45,19 +45,19 @@ const MainLayout: React.FC = () => {
             ],
           }}
         >
-          <div style={{ cursor: 'pointer', color: '#475569', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ cursor: 'pointer', color: '#9db0ce', display: 'flex', alignItems: 'center', gap: 8 }}>
             <Avatar size="small" icon={<UserOutlined />} />
             <span>{username}</span>
           </div>
         </Dropdown>
       </Header>
       <Layout>
-        <Sider className="app-sider" width={200} theme="light">
+        <Sider className="app-sider" width={200} theme="dark">
           <Menu
             mode="inline"
-            theme="light"
+            theme="dark"
             selectedKeys={[selectedKey]}
-            style={{ background: '#ffffff', borderRight: 0, paddingTop: 12 }}
+            style={{ background: 'transparent', borderRight: 0, paddingTop: 12 }}
             items={[
               { key: 'dashboard', icon: <DashboardOutlined />, label: '驾驶舱', onClick: () => nav('/dashboard') },
               { key: 'cases', icon: <FileSearchOutlined />, label: '案件管理', onClick: () => nav('/cases') },

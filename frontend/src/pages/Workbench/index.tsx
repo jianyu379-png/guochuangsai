@@ -88,32 +88,37 @@ const Workbench: React.FC = () => {
     const series = metrics?.series || [];
     return {
       grid: { top: 30, left: 35, right: 20, bottom: 26 },
-      tooltip: { trigger: 'axis' },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: '#0f1f3d',
+        borderColor: '#1e3a5f',
+        textStyle: { color: '#e6edf7' },
+      },
       legend: {
         data: ['情绪', '压力', '心率'],
-        textStyle: { color: '#475569' },
+        textStyle: { color: '#9db0ce' },
         top: 0,
       },
       xAxis: {
         type: 'category',
         data: series.map((_: any, i: number) => `#${i + 1}`),
-        axisLabel: { color: '#6b7280' },
-        axisLine: { lineStyle: { color: '#cbd5e1' } },
+        axisLabel: { color: '#9db0ce' },
+        axisLine: { lineStyle: { color: '#1e3a5f' } },
       },
       yAxis: [
         {
           type: 'value',
           min: -1,
           max: 1,
-          splitLine: { lineStyle: { color: '#eceff5' } },
-          axisLabel: { color: '#6b7280' },
+          splitLine: { lineStyle: { color: '#16294a' } },
+          axisLabel: { color: '#9db0ce' },
         },
         {
           type: 'value',
           min: 50,
           max: 130,
           splitLine: { show: false },
-          axisLabel: { color: '#6b7280' },
+          axisLabel: { color: '#9db0ce' },
         },
       ],
       series: [
@@ -122,14 +127,16 @@ const Workbench: React.FC = () => {
           type: 'line',
           smooth: true,
           data: series.map((s: any) => s.emotion),
-          itemStyle: { color: '#2563eb' },
+          itemStyle: { color: '#22d3ee' },
+          lineStyle: { width: 2, shadowColor: 'rgba(34,211,238,0.4)', shadowBlur: 8 },
         },
         {
           name: '压力',
           type: 'line',
           smooth: true,
           data: series.map((s: any) => s.stress),
-          itemStyle: { color: '#f59e0b' },
+          itemStyle: { color: '#fbbf24' },
+          lineStyle: { width: 2, shadowColor: 'rgba(251,191,36,0.4)', shadowBlur: 8 },
         },
         {
           name: '心率',
@@ -137,7 +144,8 @@ const Workbench: React.FC = () => {
           smooth: true,
           yAxisIndex: 1,
           data: series.map((s: any) => s.heart_rate),
-          itemStyle: { color: '#ef4444' },
+          itemStyle: { color: '#f87171' },
+          lineStyle: { width: 2, shadowColor: 'rgba(248,113,113,0.4)', shadowBlur: 8 },
         },
       ],
     };
@@ -154,24 +162,24 @@ const Workbench: React.FC = () => {
       {/* 顶部信息条 */}
       <div
         style={{
-          background: '#ffffff',
-          borderBottom: '1px solid #eceff5',
+          background: 'linear-gradient(90deg, #050d1f, #0a1628)',
+          borderBottom: '1px solid #16294a',
           padding: '12px 20px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)',
+          boxShadow: '0 1px 0 rgba(34,211,238,0.12)',
         }}
       >
         <div>
           <Space size="middle">
-            <span style={{ color: '#111827', fontSize: 15, fontWeight: 600 }}>
+            <span style={{ color: '#e6edf7', fontSize: 15, fontWeight: 600, letterSpacing: 0.5 }}>
               {session?.case?.name || '审讯工作台'}
             </span>
-            <span style={{ color: '#6b7280', fontSize: 12 }}>
+            <span style={{ color: '#9db0ce', fontSize: 12 }}>
               案件编号：{session?.case?.id}
             </span>
-            <span style={{ color: '#6b7280', fontSize: 12 }}>
+            <span style={{ color: '#9db0ce', fontSize: 12 }}>
               嫌疑人：{session?.case?.suspect_name}
             </span>
             {metrics?.risk_level && (
@@ -220,7 +228,7 @@ const Workbench: React.FC = () => {
                 <span className="bar" />
                 <AudioOutlined /> 实时转写 · 对话记录
               </span>
-              <span style={{ color: '#6b7280', fontSize: 12 }}>
+              <span style={{ color: '#9db0ce', fontSize: 12 }}>
                 共 {transcripts.length} 条
               </span>
             </div>
@@ -265,10 +273,10 @@ const Workbench: React.FC = () => {
             </div>
             {stage ? (
               <div>
-                <div style={{ color: '#111827', fontSize: 18, fontWeight: 600 }}>
+                <div style={{ color: '#e6edf7', fontSize: 18, fontWeight: 600, textShadow: '0 0 12px rgba(59,130,246,0.25)' }}>
                   {stage.index + 1}. {stage.title}
                 </div>
-                <div style={{ color: '#6b7280', fontSize: 13, marginTop: 6 }}>{stage.desc}</div>
+                <div style={{ color: '#9db0ce', fontSize: 13, marginTop: 6 }}>{stage.desc}</div>
               </div>
             ) : (
               <div style={{ color: '#94a3b8' }}>-</div>
@@ -317,7 +325,7 @@ const Workbench: React.FC = () => {
                 <ThunderboltOutlined /> 系统提示词
               </span>
             </div>
-            <div style={{ color: '#374151', fontSize: 13, lineHeight: 1.7 }}>
+            <div style={{ color: '#cfd8ea', fontSize: 13, lineHeight: 1.7 }}>
               {systemPrompt || '当前阶段暂无提示词。'}
             </div>
           </div>
